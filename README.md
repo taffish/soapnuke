@@ -1,33 +1,33 @@
-# soapnuke
+# SOAPnuke
 
-TAFFISH app for SOAPnuke, BGI's integrated quality control and preprocessing
-tool for high-throughput sequencing data.
+SOAPnuke filters sequencing reads and reports quality statistics for FASTQ, BAM and CRAM data.
 
-This package builds upstream SOAPnuke `2.1.9` from source and exposes the
-upstream `SOAPnuke` executable through the versioned `taf-soapnuke` command.
-The TAFFISH package name is lowercase `soapnuke`; the upstream project and
-primary binary keep the original `SOAPnuke` capitalization.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `soapnuke` · `2.1.9-r1` · [Upstream](https://github.com/BGI-flexlab/SOAPnuke) · [TAFFISH Hub](https://taffish.github.io/en/apps/soapnuke/2.1.9-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install soapnuke
-```
-
-Install the exact release:
-
-```sh
 taf install soapnuke 2.1.9-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Use single-end `reads.fq.gz` and a new output directory.
 
 ```sh
-taf install --from .
+taf-soapnuke-v2.1.9-r1 SOAPnuke filter  -1 reads.fq.gz  -C clean.fq.gz  -o soapnuke_out  -T 4  -l 5  -q 0.5  -n 0.05  -4 30
 ```
+
+Look for `clean.fq.gz` in `soapnuke_out/`.
 
 ## Usage
 
@@ -125,7 +125,7 @@ taf-soapnuke Rscript /opt/soapnuke/Rscripts/Q20Q30.R \
   q20_q30.png
 ```
 
-## TAFFISH Command Mode
+### TAFFISH Command Mode
 
 This is a normal TAFFISH tool app with `command_mode = true`.
 
@@ -158,7 +158,81 @@ taf-soapnuke -- filter -h
 The container also provides a lowercase `soapnuke` symlink to the same upstream
 binary. It is a convenience alias, not a separate implementation.
 
-## Package
+### Functional Surface
+
+Packaged upstream modules:
+
+```text
+filter       normal FASTQ preprocessing
+filterHts    BAM/CRAM preprocessing, built with htslib support
+filterStLFR  stLFR FASTQ preprocessing
+filtersRNA   small RNA FASTQ preprocessing
+filterMeta   metagenomic FASTQ preprocessing
+```
+
+The upstream `-v` option prints the runtime version but exits non-zero. Smoke
+tests and examples capture the version text through `grep`; this is upstream
+behavior, not a TAFFISH wrapper change.
+
+FASTQ inputs may be plain text or gzip-compressed. Paired-end inputs must use
+matching compression formats, and paired clean outputs must both be `.gz` or
+both be plain text, matching upstream validation.
+
+### TAFFISH help
+
+```sh
+taf-soapnuke-v2.1.9-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/soapnuke/2.1.9-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+FASTQ files may be plain or gzip-compressed. Both input mates must use the same compression format, and both cleaned outputs must match each other. CRAM input or output also requires a reference genome.
+
+## Technical Details
+
+Release: [v2.1.9-r1](https://github.com/taffish/soapnuke/tree/v2.1.9-r1) · [Package manifest](https://github.com/taffish/soapnuke/blob/8efbef4a5d95ee22cb0ddec65e318181ef4cb823/taffish.toml) · Image: `ghcr.io/taffish/soapnuke:2.1.9-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH app for SOAPnuke, BGI's integrated quality control and preprocessing
+tool for high-throughput sequencing data.
+
+This package builds upstream SOAPnuke `2.1.9` from source and exposes the
+upstream `SOAPnuke` executable through the versioned `taf-soapnuke` command.
+The TAFFISH package name is lowercase `soapnuke`; the upstream project and
+primary binary keep the original `SOAPnuke` capitalization.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install soapnuke
+```
+
+Install the exact release:
+
+```sh
+taf install soapnuke 2.1.9-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: soapnuke
@@ -170,7 +244,10 @@ upstream: BGI-flexlab/SOAPnuke
 upstream tag: SOAPnuke2.1.9
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, downloads the official upstream `SOAPnuke2.1.9` source
@@ -207,27 +284,10 @@ linux/amd64
 linux/arm64
 ```
 
-## Functional Surface
+</details>
 
-Packaged upstream modules:
-
-```text
-filter       normal FASTQ preprocessing
-filterHts    BAM/CRAM preprocessing, built with htslib support
-filterStLFR  stLFR FASTQ preprocessing
-filtersRNA   small RNA FASTQ preprocessing
-filterMeta   metagenomic FASTQ preprocessing
-```
-
-The upstream `-v` option prints the runtime version but exits non-zero. Smoke
-tests and examples capture the version text through `grep`; this is upstream
-behavior, not a TAFFISH wrapper change.
-
-FASTQ inputs may be plain text or gzip-compressed. Paired-end inputs must use
-matching compression formats, and paired clean outputs must both be `.gz` or
-both be plain text, matching upstream validation.
-
-## Smoke Coverage
+<details>
+<summary>Smoke Coverage</summary>
 
 The smoke tests are independent and run without network access. They check:
 
@@ -246,16 +306,10 @@ These tests verify packaging, command availability, and small real execution
 paths. They are not a substitute for biological validation on production read
 sets, platform-specific adapter schemes, or full downstream QC review.
 
-## Upstream
+</details>
 
-- Upstream repository: <https://github.com/BGI-flexlab/SOAPnuke>
-- Release: <https://github.com/BGI-flexlab/SOAPnuke/releases/tag/SOAPnuke2.1.9>
-- Upstream license: GPL-3.0-only
-- Citation: Chen et al. 2018, Gigascience
-- DOI: `10.1093/gigascience/gix120`
-- PMID: `29220494`
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -267,3 +321,24 @@ TAFFISH_CONTAINER_BACKEND=docker target/taf-soapnuke-v2.1.9-r1 -- -v
 TAFFISH_CONTAINER_BACKEND=docker target/taf-soapnuke-v2.1.9-r1 SOAPnuke filter -h
 taf publish --dry-run
 ```
+
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0-only.
+
+### Upstream
+
+- Upstream repository: <https://github.com/BGI-flexlab/SOAPnuke>
+- Release: <https://github.com/BGI-flexlab/SOAPnuke/releases/tag/SOAPnuke2.1.9>
+- Upstream license: GPL-3.0-only
+- Citation: Chen et al. 2018, Gigascience
+- DOI: `10.1093/gigascience/gix120`
+- PMID: `29220494`
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
