@@ -8,6 +8,13 @@ SOAPnuke filters sequencing reads and reports quality statistics for FASTQ, BAM 
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**SOAPnuke 2.1.9** provides `SOAPnuke` and the lowercase alias `soapnuke`. Put the program name before a module such as `filter` for FASTQ or `filterHts` for BAM and CRAM. CRAM needs an external reference.
+
+- `samtools` handles alignment files.
+- `Rscript` runs the bundled plotting scripts in `/opt/soapnuke/Rscripts`, including `Q20Q30.R`.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
