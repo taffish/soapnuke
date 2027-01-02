@@ -8,7 +8,7 @@ SOAPnuke is developed by the [SOAPnuke project](https://github.com/BGI-flexlab/S
 
 **TAFFISH Tool** · `soapnuke` · `2.1.9-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/soapnuke/2.1.9-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/soapnuke/2.1.9-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/soapnuke) and [GHCR](https://github.com/taffish/soapnuke/pkgs/container/soapnuke).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
